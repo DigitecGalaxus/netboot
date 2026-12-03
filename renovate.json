@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "postUpdateOptions": ["gomodTidy"],
+  "separateMajorMinor": false,
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "description": "enabled: true also fixes indirect Go modules, which Renovate otherwise skips",
+    "enabled": true,
+    "groupName": "all dependencies",
+    "groupSlug": "all"
+  },
+  "packageRules": [
+    {
+      "matchPackageNames": ["*"],
+      "groupName": "all dependencies",
+      "groupSlug": "all"
+    }
+  ]
+}
