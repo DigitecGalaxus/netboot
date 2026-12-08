@@ -1,4 +1,4 @@
-FROM alpine:3.20.3 AS bootfiles
+FROM alpine:3.24.4 AS bootfiles
 RUN apk add --no-cache bash gcc binutils make perl xz-libs xz-dev mtools git libc-dev curl openssl coreutils
 WORKDIR /build
 # Clone iPXE
@@ -21,7 +21,7 @@ RUN cd ipxe/src && make bin/undionly.kpxe EMBED=custom.ipxe CERT=ca.pem,isrgroot
 make bin-i386-efi/snponly.efi EMBED=custom.ipxe CERT=ca.pem,isrgrootx1.pem,lets-encrypt-r3.pem TRUST=ca.pem,isrgrootx1.pem,lets-encrypt-r3.pem > /dev/null  && \
 make bin-x86_64-efi/snponly.efi EMBED=custom.ipxe CERT=ca.pem,isrgrootx1.pem,lets-encrypt-r3.pem TRUST=ca.pem,isrgrootx1.pem,lets-encrypt-r3.pem > /dev/null 
 
-FROM alpine:3.20.3
+FROM alpine:3.24.4
 
 RUN apk add --no-cache tftp-hpa curl
 RUN mkdir -p /srv/tftp/ipxe
