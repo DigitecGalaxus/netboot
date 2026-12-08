@@ -1,4 +1,4 @@
-FROM golang:1.23.1 AS build
+FROM golang:1.27.4 AS build
 RUN apt-get update && apt-get install -y python3 python3-venv
 WORKDIR /work
 COPY . /work
@@ -14,7 +14,7 @@ RUN pip install Jinja2
 RUN go test -v ./... -count=1
 RUN CGO_ENABLED=0 go build -o menubuilder
 
-FROM alpine:3.20.3
+FROM alpine:3.24.4
 COPY --from=build /work/menubuilder /usr/local/bin/menubuilder
 COPY *.j2 /work/
 WORKDIR /work
